@@ -42,7 +42,7 @@
     <section class="hero" id="top">
       <div class="wrap">
         <h1>Real-time AI pipelines you describe once and run anywhere.</h1>
-        <p class="lede">RemoteMedia is a runtime for live voice agents, interactive characters and video AI. Describe your pipeline as a graph, run it from Python or Node.js, and spend your time on the parts that make your product different.</p>
+        <p class="lede">RemoteMedia is a runtime for live voice agents, interactive characters and video AI. Build them with the AI SDK in Node.js, or from Python, and spend your time on the parts that make your product different.</p>
         <div class="actions">
           <a class="btn" href="#access">Request early access</a>
           <a class="btn btn-quiet" href="#demo">Watch the demo</a>
@@ -123,7 +123,7 @@
         <div class="places">
           <div>
             <h3>Inside your app</h3>
-            <p>Native bindings for Python and Node.js run the pipeline in your own process. A Rust core handles the real-time path, so Python stays where it is good: the models.</p>
+            <p>Native bindings for Node.js and Python run the pipeline in your own process. A Rust core handles the real-time path, so Python stays where it is good: the models.</p>
           </div>
           <div>
             <h3>On a server</h3>
@@ -135,45 +135,64 @@
           </div>
         </div>
 
-        <div class="code-pair">
-          <figure class="code">
-            <figcaption>The pipeline, trimmed from the demo's manifest</figcaption>
-<pre><code>{
-  "version": "v1",
-  "nodes": [
-    { "id": "vad", "node_type": "SileroVADNode" },
-    { "id": "stt", "node_type": "WhisperSTTNode",
-      "params": { "model_id": "openai/whisper-base.en" } },
-    { "id": "llm", "node_type": "MultimodalLLMNode" },
-    { "id": "tts", "node_type": "KokoroTTSNode",
-      "params": { "voice": "af_heart" } },
-    { "id": "lipsync", "node_type": "Audio2FaceLipSyncNode" },
-    { "id": "render", "node_type": "CcRenderNode" }
-  ],
-  "connections": [
-    { "from": "vad", "to": "stt" },
-    { "from": "stt", "to": "llm" }
-  ]
-}</code></pre>
+        <h3 class="code-title" id="ai-sdk">A voice agent is one <code>streamText</code> call.</h3>
+        <p class="intro">RemoteMedia works with the AI SDK you already use. Speech, transcription and language models plug into <code>streamText</code>, <code>transcribe</code> and <code>generateSpeech</code>. Audio travels from the browser to the runtime over WebRTC and never passes through your Node.js process.</p>
+
+        <div class="code-grid">
+          <figure class="code code-wide">
+            <figcaption>agent.ts: listens, transcribes, answers and speaks, and stops when interrupted</figcaption>
+<pre><code>import { streamText } from 'ai';
+import { createRemoteMedia } from '@remotemedia/ai';
+import { native } from '@remotemedia/ai/native';
+
+const rm = createRemoteMedia({
+  runtime: native({
+    llm: { executable: '/opt/llama/llama-server', modelsIni: '/models/models.ini' },
+  }),
+});
+
+export const assistant = rm.voiceAgent({
+  name: 'assistant',
+  transcription: rm.transcription('whisper', { model: 'base.en', vad: 'silero' }),
+  speech: rm.speech('kokoro', { voice: 'af_heart' }),
+  onTurn: ({ transcript, messages, signal }) =>
+    streamText({
+      model: rm.languageModel('lfm2'),
+      system: 'You are a concise voice assistant.',
+      messages: [...messages, { role: 'user', content: transcript }],
+      abortSignal: signal, // aborted when the user interrupts
+    }),
+});
+
+await rm.serve([assistant]);</code></pre>
           </figure>
-          <div class="code-stack">
-            <figure class="code">
-              <figcaption>Python</figcaption>
+          <figure class="code">
+            <figcaption>The page: messages arrive in the same shape as <code>useChat</code></figcaption>
+<pre><code>import { useVoiceAgent } from '@remotemedia/react';
+
+const voice = useVoiceAgent({ api: '/api/voice' });
+
+// voice.start()      ask for the mic and connect
+// voice.messages     the conversation so far
+// voice.interrupt()  stop the reply</code></pre>
+          </figure>
+          <figure class="code">
+            <figcaption>Where it runs: change one line</figcaption>
+<pre><code>// in this process
+runtime: native()
+// a RemoteMedia server
+runtime: remote('127.0.0.1:50052')
+// a GPU cluster
+runtime: entry('https://entry.internal:7000', { signingKey })</code></pre>
+          </figure>
+          <figure class="code code-wide">
+            <figcaption>Python: the same runtime as a streaming session</figcaption>
 <pre><code>import remotemedia.runtime as rt
 
 session = await rt.create_streaming_session(manifest)
 await session.send_input(mic_chunk)
 kind, reply = await session.recv_output()</code></pre>
-            </figure>
-            <figure class="code">
-              <figcaption>Node.js</figcaption>
-<pre><code>const rm = require('@remotemedia/native');
-
-const session = await rm.createStreamSession(manifest);
-await session.sendInput(micChunk);
-const reply = await session.recvOutput();</code></pre>
-            </figure>
-          </div>
+          </figure>
         </div>
       </div>
     </section>
