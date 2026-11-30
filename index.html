@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RemoteMedia: real-time AI pipelines for Python and Node.js</title>
+  <meta name="description" content="Describe a live voice, avatar or video AI pipeline once and run it from Python or Node.js: in your app, on a server, or across GPU machines.">
+
+  <!-- Social previews. The image must be an absolute URL for LinkedIn. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RemoteMedia: real-time AI pipelines you describe once and run anywhere">
+  <meta property="og:description" content="A runtime for live voice agents, interactive characters and video AI, used from Python and Node.js. Request early access.">
+  <meta property="og:image" content="https://remotemedia.dev/assets/og-image.png">
+  <meta property="og:url" content="https://remotemedia.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="#top" aria-label="RemoteMedia home">RemoteMedia</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#how">How it runs</a></li>
+          <li><a href="#work">Work with us</a></li>
+          <li><a href="https://remotemedia-sdk.github.io/remotemedia-docs-site/">Docs</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-small" href="#access">Request access</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1>Real-time AI pipelines you describe once and run anywhere.</h1>
+        <p class="lede">RemoteMedia is a runtime for live voice agents, interactive characters and video AI. Describe your pipeline as a graph, run it from Python or Node.js, and spend your time on the parts that make your product different.</p>
+        <div class="actions">
+          <a class="btn" href="#access">Request early access</a>
+          <a class="btn btn-quiet" href="#demo">Watch the demo</a>
+        </div>
+      </div>
+
+      <figure class="path-figure wrap-wide" aria-labelledby="path-caption">
+        <ol class="path">
+          <li style="--i:0" data-kind="audio"><span class="bar"></span><strong>Microphone</strong><span class="role">Audio in from the browser</span><code>FastResampleNode</code></li>
+          <li style="--i:1" data-kind="audio"><span class="bar"></span><strong>Voice detection</strong><span class="role">Knows when you start and stop</span><code>SileroVADNode</code></li>
+          <li style="--i:2" data-kind="model"><span class="bar"></span><strong>Speech to text</strong><span class="role">Whisper</span><code>WhisperSTTNode</code></li>
+          <li style="--i:3" data-kind="model"><span class="bar"></span><strong>Language model</strong><span class="role">Answers and calls tools</span><code>MultimodalLLMNode</code></li>
+          <li style="--i:4" data-kind="model"><span class="bar"></span><strong>Voice</strong><span class="role">Kokoro text to speech</span><code>KokoroTTSNode</code></li>
+          <li style="--i:5" data-kind="model"><span class="bar"></span><strong>Lip sync</strong><span class="role">Face shapes from audio</span><code>Audio2FaceLipSyncNode</code></li>
+          <li style="--i:6" data-kind="model"><span class="bar"></span><strong>Body motion</strong><span class="role">Generated from a request</span><code>ArdyMotionNode</code></li>
+          <li style="--i:7" data-kind="video"><span class="bar"></span><strong>3D render</strong><span class="role">Avatar and scene</span><code>CcRenderNode</code></li>
+          <li style="--i:8" data-kind="network"><span class="bar"></span><strong>WebRTC</strong><span class="role">Video and voice back to you</span><code>transport</code></li>
+        </ol>
+        <figcaption id="path-caption">
+          <span>The voice avatar pipeline, as RemoteMedia runs it. Every block is a node you can swap without touching the rest.</span>
+          <span class="legend" aria-label="Colour key">
+            <span data-kind="audio">Audio</span>
+            <span data-kind="model">Model</span>
+            <span data-kind="video">Video</span>
+            <span data-kind="network">Network</span>
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Demo -->
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap demo">
+        <div class="demo-text">
+          <h2 id="demo-title">Ask it to dance. Nobody animated the dance.</h2>
+          <p>A voice avatar running on RemoteMedia. You speak, it understands, and when you ask for a movement the language model calls a tool. A motion model then generates the body movement live. Nothing is keyframed or pre-recorded.</p>
+          <ul class="ticks">
+            <li>Speech in, tool call out, motion rendered and streamed back over WebRTC</li>
+            <li>Each turn is timed, so you can see where the time goes</li>
+            <li>The whole pipeline is one manifest file</li>
+          </ul>
+        </div>
+        <figure class="video">
+          <video controls preload="metadata" poster="assets/poster.jpg" playsinline>
+            <source src="assets/avatar-demo.mp4" type="video/mp4">
+          </video>
+          <figcaption>Early recording from a debugging client, 42 seconds. A full-scene demo is in progress.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="section" aria-labelledby="problem-title">
+      <div class="wrap">
+        <h2 id="problem-title">In real-time AI, the model is rarely the hard part.</h2>
+        <div class="trio">
+          <div>
+            <h3>Plumbing</h3>
+            <p>Audio arrives in 10 ms chunks, video in frames, models want whole utterances and browsers want WebRTC. Most of the code in a live AI app converts between them.</p>
+          </div>
+          <div>
+            <h3>Interruptions</h3>
+            <p>When someone talks over your agent, speech recognition, the language model, the voice and the video all have to stop together. Most stacks get this wrong.</p>
+          </div>
+          <div>
+            <h3>Placement</h3>
+            <p>It works on a laptop. Then the language model needs one GPU, the voice another, and the user needs low latency, so the app gets rewritten.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it runs -->
+    <section class="section section-tint" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">One graph, three places to run it.</h2>
+        <p class="intro">You describe the pipeline once. Where it runs is a deployment choice, not a rewrite.</p>
+        <div class="places">
+          <div>
+            <h3>Inside your app</h3>
+            <p>Native bindings for Python and Node.js run the pipeline in your own process. A Rust core handles the real-time path, so Python stays where it is good: the models.</p>
+          </div>
+          <div>
+            <h3>On a server</h3>
+            <p>Clients connect over WebRTC, gRPC or HTTP streaming. Warm session pools keep models loaded, so the first connection doesn't wait 30 to 60 seconds.</p>
+          </div>
+          <div>
+            <h3>Across GPU machines</h3>
+            <p>One graph is split over several runners joined by WebRTC. When a machine is drained or lost, its work moves to another one.</p>
+          </div>
+        </div>
+
+        <div class="code-pair">
+          <figure class="code">
+            <figcaption>The pipeline, trimmed from the demo's manifest</figcaption>
+<pre><code>{
+  "version": "v1",
+  "nodes": [
+    { "id": "vad", "node_type": "SileroVADNode" },
+    { "id": "stt", "node_type": "WhisperSTTNode",
+      "params": { "model_id": "openai/whisper-base.en" } },
+    { "id": "llm", "node_type": "MultimodalLLMNode" },
+    { "id": "tts", "node_type": "KokoroTTSNode",
+      "params": { "voice": "af_heart" } },
+    { "id": "lipsync", "node_type": "Audio2FaceLipSyncNode" },
+    { "id": "render", "node_type": "CcRenderNode" }
+  ],
+  "connections": [
+    { "from": "vad", "to": "stt" },
+    { "from": "stt", "to": "llm" }
+  ]
+}</code></pre>
+          </figure>
+          <div class="code-stack">
+            <figure class="code">
+              <figcaption>Python</figcaption>
+<pre><code>import remotemedia.runtime as rt
+
+session = await rt.create_streaming_session(manifest)
+await session.send_input(mic_chunk)
+kind, reply = await session.recv_output()</code></pre>
+            </figure>
+            <figure class="code">
+              <figcaption>Node.js</figcaption>
+<pre><code>const rm = require('@remotemedia/native');
+
+const session = await rm.createStreamSession(manifest);
+await session.sendInput(micChunk);
+const reply = await session.recvOutput();</code></pre>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Measured -->
+    <section class="section" aria-labelledby="measured-title">
+      <div class="wrap">
+        <h2 id="measured-title">Measured, not promised.</h2>
+        <p class="intro">Every node records its own latency (p50, p95 and p99, plus time to first output), so a slow pipeline tells you why.</p>
+        <table class="measures">
+          <caption class="visually-hidden">Benchmarks</caption>
+          <thead>
+            <tr><th scope="col">What was measured</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Time to first audio, speech-to-speech with LFM2.5-Audio on one RTX 4090 (p95)</td>
+              <td><span class="from">780 ms</span> to <strong>250 ms</strong></td>
+            </tr>
+            <tr>
+              <td>First connection to a server with warm session pools</td>
+              <td>A <strong>30–60 s</strong> cold start removed</td>
+            </tr>
+            <tr>
+              <td>Rust audio stages compared with Python equivalents</td>
+              <td><strong>2–16×</strong> faster</td>
+            </tr>
+            <tr>
+              <td>Speech to text then text to speech, Whisper and Kokoro (time to first audio)</td>
+              <td><strong>358 ms</strong> p50, 445 ms p95</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Models -->
+    <section class="section" aria-labelledby="models-title">
+      <div class="wrap">
+        <h2 id="models-title">Models arrive as plugins.</h2>
+        <p class="intro">Plugins can be written in Rust, C++ or plain Python, with their dependencies kept apart. About 25 exist today.</p>
+        <dl class="models">
+          <div><dt>Hearing</dt><dd>Whisper, whisper.cpp, VibeASR, Silero voice detection, Vogent turn detection, pyannote speaker diarization</dd></div>
+          <div><dt>Speaking</dt><dd>Kokoro, IndexTTS 2.5 voice cloning, MOSS-TTS, LFM2.5-Audio speech-to-speech</dd></div>
+          <div><dt>Thinking</dt><dd>llama.cpp, Microsoft Foundry Local</dd></div>
+          <div><dt>Faces and bodies</dt><dd>Audio2Face lip sync, 3D character renderer, Live2D renderer, generated body motion</dd></div>
+          <div><dt>On device</dt><dd>LiteRT models on Android and desktop</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Work with us -->
+    <section class="section section-tint" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title">Ways to work together.</h2>
+        <div class="offers">
+          <div>
+            <h3>Early access</h3>
+            <p>For teams building a voice agent, character or live video product. We set up a pilot pipeline for your use case and work through it with you.</p>
+          </div>
+          <div>
+            <h3>Commercial license</h3>
+            <p>For production use, hosted services, and embedding RemoteMedia in your own product, with support terms to match.</p>
+          </div>
+          <div>
+            <h3>Built for you</h3>
+            <p>Need the pipeline more than the platform? We design and build your real-time voice, avatar or video pipeline on RemoteMedia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder -->
+    <section class="section" aria-labelledby="founder-title">
+      <div class="wrap founder">
+        <h2 id="founder-title">Who's building it</h2>
+        <div>
+          <p>RemoteMedia is built by Mathieu Gosbee in Toronto. Before this, Mathieu founded Videostream, a Chromecast streaming app used by more than a million people, and wrote chromecast-audio-stream (965 stars on GitHub). He has also worked as a senior engineer at Zynga and several AI startups.</p>
+          <ul class="links">
+            <li><a href="https://www.linkedin.com/in/matbee">LinkedIn</a></li>
+            <li><a href="https://huggingface.co/matbee">Hugging Face</a></li>
+            <li><a href="https://github.com/matbeedotcom">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <section class="section access" id="access" aria-labelledby="access-title">
+      <div class="wrap access-grid">
+        <div>
+          <h2 id="access-title">Request early access</h2>
+          <p>Tell us what you're building. You'll get a reply by email.</p>
+          <p class="aside">Prefer email? Write to <a href="mailto:mail@matbee.com">mail@matbee.com</a>.</p>
+        </div>
+
+        <!-- Set data-endpoint to a form service URL (see README). Without it, the form opens an email instead. -->
+        <form class="form" id="access-form" data-endpoint="" data-mailto="mail@matbee.com" novalidate>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Work email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-company">Company</label>
+            <input id="f-company" name="company" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-interest">I'm interested in</label>
+            <select id="f-interest" name="interest">
+              <option>Early access</option>
+              <option>A commercial license</option>
+              <option>A pipeline built for us</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="f-building">What are you building?</label>
+            <textarea id="f-building" name="building" rows="4" required placeholder="For example: a support voice agent that answers within half a second"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">Leave this empty</label>
+            <input id="f-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field-full form-foot">
+            <button class="btn" type="submit">Request access</button>
+            <p class="status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© 2026 13584077 Canada Inc., Toronto</p>
+      <ul class="links">
+        <li><a href="https://remotemedia-sdk.github.io/remotemedia-docs-site/">Docs</a></li>
+        <li><a href="https://www.linkedin.com/in/matbee">LinkedIn</a></li>
+        <li><a href="mailto:mail@matbee.com">mail@matbee.com</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

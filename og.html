@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Source for assets/og-image.png (the LinkedIn / social preview). Not linked from the site.
+     Regenerate: see README. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html, body { width: 1200px; height: 627px; overflow: hidden; }
+    .og { padding: 56px 64px; display: flex; flex-direction: column; height: 100%; }
+    .og .wordmark { font-size: 1.5rem; }
+    .og h1 { font-size: 4rem; max-width: 20ch; margin: 36px 0 0; }
+    .og .path { margin-top: auto; gap: 0.6rem; }
+    .og .path .bar { animation: none; }
+    .og .path li + li::before { left: -0.6rem; width: 0.6rem; }
+    .og .path strong { font-size: 0.98rem; }
+    .og .path .role { font-size: 0.82rem; }
+    .og .path code { display: none; }
+  </style>
+</head>
+<body>
+  <div class="og">
+    <span class="wordmark">RemoteMedia</span>
+    <h1>Real-time AI pipelines you describe once and run anywhere.</h1>
+    <ol class="path">
+      <li data-kind="audio"><span class="bar"></span><strong>Microphone</strong><span class="role">Audio in</span></li>
+      <li data-kind="audio"><span class="bar"></span><strong>Voice detection</strong><span class="role">Start and stop</span></li>
+      <li data-kind="model"><span class="bar"></span><strong>Speech to text</strong><span class="role">Whisper</span></li>
+      <li data-kind="model"><span class="bar"></span><strong>Language model</strong><span class="role">Answers, calls tools</span></li>
+      <li data-kind="model"><span class="bar"></span><strong>Voice</strong><span class="role">Kokoro</span></li>
+      <li data-kind="model"><span class="bar"></span><strong>Lip sync</strong><span class="role">Face from audio</span></li>
+      <li data-kind="model"><span class="bar"></span><strong>Body motion</strong><span class="role">Generated</span></li>
+      <li data-kind="video"><span class="bar"></span><strong>3D render</strong><span class="role">Avatar and scene</span></li>
+      <li data-kind="network"><span class="bar"></span><strong>WebRTC</strong><span class="role">Back to you</span></li>
+    </ol>
+  </div>
+</body>
+</html>
