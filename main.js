@@ -1,11 +1,25 @@
 // Request-access form.
-// If the form has a data-endpoint (e.g. a Formspree or Web3Forms URL), the request is
-// posted there. Otherwise the visitor's email app opens with the request filled in.
+// Posts to data-endpoint (the remotemedia-access Worker). Without an endpoint, the
+// visitor's email app opens with the request filled in.
 (function () {
   const form = document.getElementById('access-form');
   if (!form) return;
   const status = document.getElementById('form-status');
   const button = form.querySelector('button[type="submit"]');
+
+  // Where the visitor came from: ?utm_source=linkedin&utm_campaign=<post> on our own links,
+  // otherwise the referring site. Kept for this tab only and sent with the request.
+  const params = new URLSearchParams(location.search);
+  const origin = {
+    source: params.get('utm_source') || sessionStorage.getItem('rm_source') || '',
+    campaign: params.get('utm_campaign') || sessionStorage.getItem('rm_campaign') || '',
+    referrer: sessionStorage.getItem('rm_referrer') || (document.referrer && !document.referrer.startsWith(location.origin) ? new URL(document.referrer).hostname : ''),
+  };
+  try {
+    sessionStorage.setItem('rm_source', origin.source);
+    sessionStorage.setItem('rm_campaign', origin.campaign);
+    sessionStorage.setItem('rm_referrer', origin.referrer);
+  } catch (_) { /* storage blocked: still sent from this page view */ }
 
   function setStatus(text, state) {
     status.textContent = text;
@@ -65,6 +79,9 @@
     setStatus('Sending your request…');
     try {
       data.delete('website');
+      data.set('source', origin.source.slice(0, 100));
+      data.set('campaign', origin.campaign.slice(0, 100));
+      data.set('referrer', origin.referrer.slice(0, 200));
       const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
