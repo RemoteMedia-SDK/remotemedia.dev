@@ -289,8 +289,8 @@ kind, reply = await session.recv_output()</code></pre>
           <p class="aside">Prefer email? Write to <a href="mailto:mail@matbee.com">mail@matbee.com</a>.</p>
         </div>
 
-        <!-- Set data-endpoint to a form service URL (see README). Without it, the form opens an email instead. -->
-        <form class="form" id="access-form" data-endpoint="" data-mailto="mail@matbee.com" novalidate>
+        <!-- Requests go to the remotemedia-access Worker (see README). Without data-endpoint, the form opens an email instead. -->
+        <form class="form" id="access-form" data-endpoint="https://api.remotemedia.dev/access" data-mailto="mail@matbee.com" novalidate>
           <div class="field">
             <label for="f-name">Name</label>
             <input id="f-name" name="name" autocomplete="name" required>

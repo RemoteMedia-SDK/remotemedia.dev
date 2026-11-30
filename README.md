@@ -14,8 +14,8 @@ assets/og-image.png      1200×627 LinkedIn / social preview
 
 ## Before you publish: three settings
 
-1. **Where requests go.** In `index.html`, set `data-endpoint` on `<form id="access-form">` to a form-service URL (Formspree, Web3Forms, Basin, or your own endpoint that accepts a `multipart/form-data` POST and returns 2xx).
-   With it left empty, **Request access** opens the visitor's email app with a pre-filled message to `mail@matbee.com`. That works, but expect fewer requests.
+1. **Where requests go.** The form posts to `https://api.remotemedia.dev/access`, the `remotemedia-access` Cloudflare Worker (source in `../remotemedia-access-worker`). It stores each request in the `remotemedia-access` D1 database, then emails it to `mail@matbee.com` from `access@remotemedia.dev`, with Reply-To set to the person who asked.
+   If `data-endpoint` is emptied, **Request access** opens the visitor's email app instead.
 2. **Social preview URLs.** These are set to `https://remotemedia.dev`. LinkedIn needs an absolute `og:image` URL to show the preview card. After each deploy, paste the URL into LinkedIn's Post Inspector to refresh its cache.
 3. **The demo video.** `assets/avatar-demo.mp4` is the early debugging-client recording. When the condo demo is recorded, replace the file and `assets/poster.jpg`, and update the caption in the demo section.
 

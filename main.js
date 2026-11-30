@@ -66,11 +66,15 @@
     try {
       data.delete('website');
       const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        setStatus(body.error || `The request didn’t send. Try again, or email ${form.dataset.mailto}.`, 'error');
+        return;
+      }
       form.reset();
       setStatus('Request sent. You’ll get a reply by email.');
     } catch (err) {
-      setStatus(`The request didn’t send. Try again, or email ${form.dataset.mailto}.`, 'error');
+      setStatus(`The request didn’t send. Check your connection and try again, or email ${form.dataset.mailto}.`, 'error');
     } finally {
       button.disabled = false;
     }
